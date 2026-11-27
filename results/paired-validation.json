@@ -1,0 +1,212 @@
+{
+  "shared_family_count": 25,
+  "paired_mean_score_difference": 3.3020220802631854,
+  "improved_families": 11,
+  "worsened_families": 3,
+  "tied_families": 11,
+  "family_bootstrap_95pct_interval": [
+    -2.574674346596854,
+    9.124222701677816
+  ],
+  "basic_fair_comparison_requirements_met": true,
+  "interpretation": "One draw per arm is a screening experiment. Bootstrap resamples families, not stochastic reruns; it cannot establish hidden-test improvement. Review source/config equality, actual execution telemetry, timing warnings and serving failures before promotion.",
+  "paired_family_results": [
+    {
+      "game_id": "ar25-0c556536",
+      "control_score": 58.333333333333336,
+      "candidate_score": 58.333333333333336,
+      "score_difference": 0.0,
+      "level_difference": 0.0
+    },
+    {
+      "game_id": "bp35-0a0ad940",
+      "control_score": 1.019771071800208,
+      "candidate_score": 2.2222222222222223,
+      "score_difference": 1.2024511504220143,
+      "level_difference": 0.0
+    },
+    {
+      "game_id": "cd82-fb555c5d",
+      "control_score": 0.0,
+      "candidate_score": 47.61904761904761,
+      "score_difference": 47.61904761904761,
+      "level_difference": 4.0
+    },
+    {
+      "game_id": "cn04-2fe56bfb",
+      "control_score": 14.285714285714285,
+      "candidate_score": 14.285714285714285,
+      "score_difference": 0.0,
+      "level_difference": 0.0
+    },
+    {
+      "game_id": "dc22-fdcac232",
+      "control_score": 14.285714285714285,
+      "candidate_score": 26.995718975803626,
+      "score_difference": 12.710004690089342,
+      "level_difference": 1.0
+    },
+    {
+      "game_id": "ft09-0d8bbf25",
+      "control_score": 71.42857142857143,
+      "candidate_score": 100.0,
+      "score_difference": 28.57142857142857,
+      "level_difference": 1.0
+    },
+    {
+      "game_id": "g50t-5849a774",
+      "control_score": 10.714285714285714,
+      "candidate_score": 10.714285714285714,
+      "score_difference": 0.0,
+      "level_difference": 0.0
+    },
+    {
+      "game_id": "ka59-38d34dbb",
+      "control_score": 10.714285714285714,
+      "candidate_score": 10.714285714285714,
+      "score_difference": 0.0,
+      "level_difference": 0.0
+    },
+    {
+      "game_id": "lf52-271a04aa",
+      "control_score": 1.8181818181818181,
+      "candidate_score": 4.476727272727273,
+      "score_difference": 2.6585454545454548,
+      "level_difference": 1.0
+    },
+    {
+      "game_id": "lp85-305b61c3",
+      "control_score": 41.66666666666667,
+      "candidate_score": 41.66666666666667,
+      "score_difference": 0.0,
+      "level_difference": 0.0
+    },
+    {
+      "game_id": "ls20-9607627b",
+      "control_score": 10.714285714285714,
+      "candidate_score": 10.714285714285714,
+      "score_difference": 0.0,
+      "level_difference": 0.0
+    },
+    {
+      "game_id": "m0r0-492f87ba",
+      "control_score": 14.285714285714285,
+      "candidate_score": 28.57142857142857,
+      "score_difference": 14.285714285714285,
+      "level_difference": 1.0
+    },
+    {
+      "game_id": "r11l-495a7899",
+      "control_score": 14.285714285714285,
+      "candidate_score": 28.57142857142857,
+      "score_difference": 14.285714285714285,
+      "level_difference": 1.0
+    },
+    {
+      "game_id": "re86-8af5384d",
+      "control_score": 27.77777777777778,
+      "candidate_score": 41.66666666666667,
+      "score_difference": 13.888888888888893,
+      "level_difference": 1.0
+    },
+    {
+      "game_id": "s5i5-18d95033",
+      "control_score": 1.4172335600907031,
+      "candidate_score": 16.666666666666664,
+      "score_difference": 15.24943310657596,
+      "level_difference": 2.0
+    },
+    {
+      "game_id": "sb26-7fbdac44",
+      "control_score": 90.96188072487932,
+      "candidate_score": 94.43059402893198,
+      "score_difference": 3.468713304052656,
+      "level_difference": 0.0
+    },
+    {
+      "game_id": "sc25-635fd71a",
+      "control_score": 40.267044297079096,
+      "candidate_score": 0.0,
+      "score_difference": -40.267044297079096,
+      "level_difference": -4.0
+    },
+    {
+      "game_id": "sk48-d8078629",
+      "control_score": 0.0,
+      "candidate_score": 0.0,
+      "score_difference": 0.0,
+      "level_difference": 0
+    },
+    {
+      "game_id": "sp80-589a99af",
+      "control_score": 4.761904761904762,
+      "candidate_score": 4.761904761904762,
+      "score_difference": 0.0,
+      "level_difference": 0.0
+    },
+    {
+      "game_id": "su15-1944f8ab",
+      "control_score": 13.333333333333334,
+      "candidate_score": 13.333333333333334,
+      "score_difference": 0.0,
+      "level_difference": 0.0
+    },
+    {
+      "game_id": "tn36-ef4dde99",
+      "control_score": 22.628831433380807,
+      "candidate_score": 3.571428571428571,
+      "score_difference": -19.057402861952234,
+      "level_difference": -3.0
+    },
+    {
+      "game_id": "tr87-cd924810",
+      "control_score": 100.0,
+      "candidate_score": 100.0,
+      "score_difference": 0.0,
+      "level_difference": 0.0
+    },
+    {
+      "game_id": "tu93-0768757b",
+      "control_score": 33.33333333333333,
+      "candidate_score": 20.772359396433473,
+      "score_difference": -12.560973936899856,
+      "level_difference": -1.0
+    },
+    {
+      "game_id": "vc33-5430563c",
+      "control_score": 20.93253968253968,
+      "candidate_score": 21.428571428571427,
+      "score_difference": 0.49603174603174693,
+      "level_difference": 0.0
+    },
+    {
+      "game_id": "wa30-ee6fef47",
+      "control_score": 2.2222222222222223,
+      "candidate_score": 2.2222222222222223,
+      "score_difference": 0.0,
+      "level_difference": 0.0
+    }
+  ],
+  "protocol": {
+    "dataset": "25 public development game families",
+    "seconds_per_admitted_game": 1500,
+    "concurrent_sessions": 10,
+    "draws_per_arm": 1,
+    "server_ready_before_benchmark": true,
+    "scope": "public development only; not a competition score"
+  },
+  "control": {
+    "mean_recorded_final_score": 24.847533589232352,
+    "family_count": 25,
+    "levels_completed_total": 72.0,
+    "actions_total": 3038,
+    "generated_tokens_total": 2381644.0
+  },
+  "candidate": {
+    "mean_recorded_final_score": 28.149555669495538,
+    "family_count": 25,
+    "levels_completed_total": 76.0,
+    "actions_total": 3292,
+    "generated_tokens_total": 2259406.0
+  }
+}

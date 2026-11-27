@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "published_on": "2026-11-28",
+  "code_cells_unchanged": true,
+  "publication_changes": [
+    "Added a publication and attribution notice",
+    "Cleared cell outputs and execution counts",
+    "Removed execution-only metadata",
+    "Added deterministic cell IDs",
+    "Enabled GPU in notebook metadata"
+  ],
+  "artifacts": [
+    {
+      "path": "notebooks/arc3-best-public-33.46.ipynb",
+      "source_sha256": "0a2c570976b61a43aab52f426e3951b43b78699ac20f7a12a8481d0553f00f07",
+      "published_sha256": "96dd1fc41472af7174fdcb50d661dbaca0064614bc014008271fd9c159cd5c98",
+      "code_cell_sha256": [
+        "6fdcd1ae7445c0cfc26eec1047363aa0c196c867d289a35b6f64403b5a43dce2",
+        "9850ba064f46a851bfe7d29817a46c5fddd76f8eafcd6735a499da57cadac50c",
+        "7ef53c4c2f0a6c2e636be00056ac7ce2a6813c8d6d2ced8e65937e1d6465641a",
+        "0acc65bba3dd5435f5e25a73cb378b3ff269364f0f7a5a99226fc4a41060ae44",
+        "e90a3a7aafca6e8f3a041b70a4dbbec721adb62b58a19e1f89ac4f019d0ae976",
+        "c362ce556dc35ed0725c31b3f5c60b86bc83a2d94152fd1a109116813a4b5cf8",
+        "63d378a0f4ca15b2b46e69e8198b731b703e4ca91b3a889951127846b42cdd5d",
+        "d2d8479d608e26e2a356948ea07ba3b18057d0e5b1508f60eed1dcd4b72c4196",
+        "ba1a098185cfdde69293193cebdf108567a446667086c4cb771660a1696459ac",
+        "d390c0bc7cfb9d2e67fddd20e1be24b11930e886789916ce0cf467c492922266",
+        "b417422de021be6ab02751c570276f7639c3b8d52a755701472bbd05c79361d0"
+      ],
+      "source_url": "https://www.kaggle.com/code/dfranzen/arc-agi-3-milestone-2-solution?scriptVersionId=354090904",
+      "code_cell_count": 11
+    },
+    {
+      "path": "notebooks/arc3-v26-execution-repair.ipynb",
+      "source_sha256": "70aea21e5b9367edb646ef36c7ad969903cde12b9b80e0689fa7b8b4afdc2413",
+      "published_sha256": "7809f32d48dfe4b90f83779d77fd23a9aeb80ed65be0afb99d869b2c2bf2feba",
+      "code_cell_sha256": [
+        "5ebeef1955602a9fd9341fa1af934fbc2af88e421498d51295665dd98052f944",
+        "986a6ddeebecba7370b9e463bd03d869e3c8dfc4edbcd2306f395b78317ec7ef",
+        "ad105f47d140a339ecc502fa42fd5b280479681cb91efd1074a9f69726471f0d",
+        "13ae42af1f1faadd814d5b34b7a79275529be2846dd1761a2530cb3f94a237fb",
+        "85b882edb284dec243aa3498ad0e8a41aba9189ba130f7cd1e8454a1563225ac",
+        "989c7e654ca6d9afa56e9b8a61b9be364a3e132f038972d23f617e613611defa",
+        "63d378a0f4ca15b2b46e69e8198b731b703e4ca91b3a889951127846b42cdd5d",
+        "1eef447d9600d802477210a16cdd099290a72766a52e45669d4a517d7cac7edf",
+        "ba1a098185cfdde69293193cebdf108567a446667086c4cb771660a1696459ac",
+        "5247655396148edfb8c6e3f35ef79b078360ee0803323dca47134a9220e36ab8",
+        "b417422de021be6ab02751c570276f7639c3b8d52a755701472bbd05c79361d0",
+        "6f8c4bfd87725a8018e750485907e98887f4f1b60e525d74a38d77a9244fa4fa"
+      ],
+      "source_url": "https://www.kaggle.com/code/ranjeet258/arc3-v26-repair?scriptVersionId=364687841",
+      "code_cell_count": 12
+    }
+  ]
+}

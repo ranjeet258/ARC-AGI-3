@@ -1,0 +1,25 @@
+ARC-AGI-3 Interactive Reasoning Agent
+Curated notebook publication, execution repairs, and evaluation tooling by Ranjeet Gupta.
+
+This repository includes a reproduction of Daniel Franzen's ARC Prize 2026
+ARC-AGI-3 Milestone 2 notebook and an experimental derivative. The best recorded
+33.46 submission is a reproduction of his upstream solving policy, not a new
+solver developed from scratch for this repository.
+
+Upstream: https://github.com/da-fr/arc-agi-3-solution
+Built on Jeroen Cottaar and Tufa Labs' Duck harness and TAAF:
+https://github.com/Tufalabs/duck-harness
+The upstream notebook identifies Duck harness base commit 7652836.
+The Apache License 2.0 text is preserved in LICENSE.
+
+Publication changes: added notebook notices and deterministic cell IDs, cleared
+captured outputs/execution counts, removed execution-only metadata, and enabled
+GPU metadata. Original code cells and attribution are preserved.
+The v26 experimental notebook contains additional input/startup handling,
+sandbox namespace compatibility, and fresh request clocks. It is explicitly
+identified as a derivative in its notebook notice and the repository README.
+
+Qwen, Intel AutoRound, Albucino, Pennyroyal/SGLang, and the serving contributors
+credited in the original notebook retain their respective rights. Source bundles,
+wheelhouses, and model weights are external Kaggle inputs and are not included
+in this repository. Their separate licenses continue to apply.

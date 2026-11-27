@@ -1,0 +1,28 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+kaggle.json
+*.pem
+*.key
+
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+
+# Downloaded model weights, datasets, and execution outputs
+*.safetensors
+*.gguf
+*.bin
+*.pkl
+*.parquet
+*.log
+control_outputs/
+repair_outputs/
+paired-comparison.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,38 @@
+{
+  "verified_on": "2026-11-28",
+  "source": "Authenticated Kaggle competition submissions API",
+  "competition": "arc-prize-2026-arc-agi-3",
+  "score_type": "public leaderboard; not private/final ranking",
+  "submissions": [
+    {
+      "ref": 57920405,
+      "date": "2026-11-02T20:12:11.043Z",
+      "description": "ARC3_V26_FINAL_20261102: repair v2; all25 families equal1500s GPU validation; namespace+fresh-clock fixes; repeat guard OFF",
+      "publicScore": "22.90",
+      "status": "COMPLETE",
+      "submittedBy": "ranjeet258",
+      "teamName": "NilsySkillzy & Ranjeet",
+      "url": "/code/ranjeet258/arc3-v26-repair?scriptVersionId=364687841"
+    },
+    {
+      "ref": 57489227,
+      "date": "2026-10-21T16:08:21.787Z",
+      "description": "v19: M2 fork + lalalia9 solved-level memory (verbatim). Plain v3 draws mean 26.6",
+      "publicScore": "32.50",
+      "status": "COMPLETE",
+      "submittedBy": "ranjeet258",
+      "teamName": "NilsySkillzy & Ranjeet",
+      "url": "/code/ranjeet258/arc3-v19?scriptVersionId=360833755"
+    },
+    {
+      "ref": 57183771,
+      "date": "2026-10-14T13:28:48.873Z",
+      "description": "Direct Franzen public V1 reproduction 2026-10-14",
+      "publicScore": "33.46",
+      "status": "COMPLETE",
+      "submittedBy": "nilshenrik",
+      "teamName": "NilsySkillzy & Ranjeet",
+      "url": "/code/dfranzen/arc-agi-3-milestone-2-solution?scriptVersionId=354090904"
+    }
+  ]
+}
