@@ -11,17 +11,20 @@ The best-scoring notebook is a reproduction of **Daniel Franzen's Milestone 2 so
 
 **[Open the best-scoring notebook](notebooks/arc3-best-public-33.46.ipynb)** · **[Explore the repair experiment](notebooks/arc3-v26-execution-repair.ipynb)** · **[Inspect recorded results](results/official-submissions.json)**
 
-## Competition leaders
+## Featured notebook
 
-The public leaderboard and final private standings had different leaders. ARC-AGI-3 scores reward level completion and action efficiency relative to humans. [Kaggle leaderboard](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/leaderboard) · [Official results](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+**Bronze medalist (team-reported) · 33.46 best public score · 34.52 private score on the same submission**
 
-| Team | Leaderboard result | Released notebook |
-| :--- | :--- | :--- |
-| Tufa Labs | **72.56 private, 1st overall** | [Tufa Labs ARC3 final solution](https://www.kaggle.com/code/jeroencottaar/tufa-labs-arc3-final-solution) |
-| Yi-Chia Chen @ Fields Model | **75.56 public, 1st at deadline**. 71.16 private, 2nd overall | [arc-code-hs110-click, version 362591255](https://www.kaggle.com/code/threerabbits/arc-code-hs110-click?scriptVersionId=362591255) |
+The featured notebook reproduces Daniel Franzen's Milestone 2 solver using the Tufa Labs Duck harness. Its source matches the code used for team submission 57183771. [Open the notebook](notebooks/arc3-best-public-33.46.ipynb) · [Exact Kaggle version](https://www.kaggle.com/code/dfranzen/arc-agi-3-milestone-2-solution?scriptVersionId=354090904)
 
-- **Tufa Labs** packages its solver and runtime in the notebook and uses a separate vLLM fork. The agent can write an emulator from observed game behavior and test a plan before spending moves in the real game. [Solution write-up](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/writeups/general-approaches-now-beat-domain-specific-tricks) · [Released source](https://github.com/Tufalabs/arc-prize-2026)
-- **Fields Model** stages a coding agent and serves Qwen3.8-Flash-Next through SGLang on a single RTX PRO 6000. Its paper distinguishes the 75.56 run from a separate configuration with a moving-camera toolkit, game cards, and a late switch to RL weights. [Technical report](https://arxiv.org/abs/2612.07885)
+1. **Observe.** The harness passes the current grid, available actions, and game history into a Python tool environment.
+2. **Reason and act.** Qwen3.8-Flash-Next writes Python to inspect the board, test a hypothesis, or issue actions. The next observation lets it check the outcome and revise its plan.
+3. **Serve within the budget.** The notebook loads the W4A16 target and an MTP draft model from attached inputs, then starts SGLang on one RTX PRO 6000. The harness coordinates concurrent games within the competition runtime.
+4. **Evaluate.** A regular Kaggle run uses bundled development games. A competition rerun gets its games and scoring from Kaggle's competition gateway.
+
+An exact-source rerun scored **23.81 public / 34.98 private**. The two runs show how much the public result can vary with the same notebook. [Submission records](results/official-submissions.json)
+
+Tufa Labs won the final private leaderboard at **72.56**. [Official competition results](https://arcprize.org/blog/arc-prize-2026-results-analysis)
 
 ## Project results and progress
 
