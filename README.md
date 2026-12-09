@@ -11,15 +11,19 @@ The best-scoring notebook is a reproduction of **Daniel Franzen's Milestone 2 so
 
 **[Open the best-scoring notebook](notebooks/arc3-best-public-33.46.ipynb)** · **[Explore the repair experiment](notebooks/arc3-v26-execution-repair.ipynb)** · **[Inspect recorded results](results/official-submissions.json)**
 
-## Results
+## Competition leaders
 
-Scores below are completed **public leaderboard** results, verified against the Kaggle submissions API on **28 November 2026**. They do not represent a private leaderboard result or final placement.
+The public leaderboard and final private standings rewarded different entries. ARC-AGI-3 measures level completion and action efficiency relative to humans. Selected runs in chronological order, verified through the Kaggle submissions API on **10 December 2026**. The private column shows individual submission scores. The team’s official placement depends on its selected entries. [Submission records](results/official-submissions.json)
 
-| Entry | Public score | Submission | Interpretation |
-| :--- | ---: | :--- | :--- |
-| Franzen Milestone 2 reproduction | **33.46** | `57183771` | Best recorded team entry; featured notebook |
-| v19 solved-level memory experiment | 32.50 | `57489227` | Historical comparison; source linked in results |
-| v26 namespace and request-clock repair | 22.90 | `57920405` | Final submitted experiment; lower public result |
+| Entry | Public | Private | Submission |
+| :--- | ---: | ---: | :--- |
+| Franzen Milestone 2 reproduction | 33.46 | 34.52 | [57183771](https://www.kaggle.com/code/dfranzen/arc-agi-3-milestone-2-solution?scriptVersionId=354090904) |
+| v19 solved-level memory | 32.50 | 29.89 | [57489227](https://www.kaggle.com/code/ranjeet258/arc3-v19?scriptVersionId=360833755) |
+| Franzen reproduction rerun | 23.81 | 34.98 | [57631097](https://www.kaggle.com/code/dfranzen/arc-agi-3-milestone-2-solution?scriptVersionId=354090904) |
+| v24 loading and startup changes | 26.33 | 31.02 | [57741593](https://www.kaggle.com/code/ranjeet258/arc3-v24-public-best?scriptVersionId=363209056) |
+| v24 rerun | 31.62 | 30.03 | [57853593](https://www.kaggle.com/code/ranjeet258/arc3-v24-public-best?scriptVersionId=363209056) |
+| v24 final-day rerun | 23.27 | 33.11 | [57887010](https://www.kaggle.com/code/ranjeet258/arc3-v24-public-best?scriptVersionId=363209056) |
+| v26 namespace and clock repair | 22.90 | 30.03 | [57920405](https://www.kaggle.com/code/ranjeet258/arc3-v26-repair?scriptVersionId=364687841) |
 
 The **33.46** entry used [upstream immutable version 354090904](https://www.kaggle.com/code/dfranzen/arc-agi-3-milestone-2-solution?scriptVersionId=354090904). Its downloaded notebook exactly matched the saved local source before publication cleanup. All code cells remain unchanged; [the manifest](results/artifact-manifest.json) records source, published-file, and individual code-cell hashes.
 
@@ -34,7 +38,9 @@ The v26 repair was compared with its frozen control across **25 public game fami
 
 The paired mean difference was **+3.30**; 11 families improved, 3 worsened, and 11 tied. The descriptive family-bootstrap 95% interval was **[-2.57, +9.12]**. This resamples families, not repeated stochastic runs. It does not establish a reliable hidden-game gain. The completed public result of **22.90** demonstrates why a local improvement cannot be treated as a leaderboard prediction. See [per-family evidence](results/paired-validation.json).
 
-## How the agent works
+## Architecture
+
+The featured notebook uses a single feedback loop per game. TAAF schedules those loops across games and passes the observations and available actions into the agent's Python tool environment. The agent uses grids, action history and animation data to form and test hypotheses about the rules. SGLang serves the quantized target and draft models across concurrent sessions.
 
 ```mermaid
 flowchart LR
@@ -58,6 +64,19 @@ The serving stack uses **Intel AutoRound W4A16 Qwen3.8-Flash-Next**, an **Albuci
 - **Comparable evaluation:** the included comparator reads recorded final scores, checks family coverage, flags timing and readiness problems, and reports paired differences. A short smoke run cannot pass as the full validation protocol.
 
 These changes belong to the **experimental repair notebook**. The featured best-score reproduction retains its original code. The readable [execution patch](tools/final_execution_patch.py) documents the repair's implementation; the notebook already includes its installer.
+
+## Challenges and lessons
+
+| Challenge | What worked | What the evidence showed |
+| :--- | :--- | :--- |
+| Loading offline inputs and sharing GPU time | Resolve mounted paths, wait for server readiness, and start each development session’s timer after admission | Both v26 arms played all 25 families. Earlier short runs could leave games without a turn. |
+| Execution failures after actions | Enable sandbox-scoped Python introspection and refresh the clock before each model request | v26 repaired two tool/runtime defects and finished four more levels in the paired development run. Its competition scores were 22.90 public and 30.03 private. |
+| Sampling variance | Retain exact notebook versions and compare repeated runs | The same Franzen source scored 33.46 and 23.81 on public, while the corresponding private scores were 34.52 and 34.98. |
+| Optional planning tools | Instrument tool use before using scores to judge the planner | The optional search helper saw zero executions across 615 recorded Python calls in the earlier experiment, leaving planning quality unmeasured. |
+| Repeated actions | Audit exact state/action matches against recorded runs | Only one eligible repeat of a known no-op appeared across 2,787 logged actions under the existing level gate. The final v26 candidate left this guard disabled. |
+| Animation tool contract | Handle unavailable timelines and standard dictionary methods consistently | An audit found 14 failures across 1,505 tool results. The separate v27 repair passed 10 local contract tests. This README records no competition score for v27. |
+
+The development runs had little room to improve action efficiency at their existing level counts. Progress into further levels mattered more. The winner's emulator suggests a concrete experiment for this project: automatically record observed transitions, test candidate mechanics against held-out transitions from the same game, then execute short plans and check the next observation. An evaluation should record actual planner use, prediction errors and completed levels across repeated equal-budget runs.
 
 ## Run on Kaggle
 
