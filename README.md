@@ -13,7 +13,19 @@ The best-scoring notebook is a reproduction of **Daniel Franzen's Milestone 2 so
 
 ## Competition leaders
 
-The public leaderboard and final private standings rewarded different entries. ARC-AGI-3 measures level completion and action efficiency relative to humans. Selected runs in chronological order, verified through the Kaggle submissions API on **10 December 2026**. The private column shows individual submission scores. The team’s official placement depends on its selected entries. [Submission records](results/official-submissions.json)
+The public leaderboard and final private standings had different leaders. ARC-AGI-3 scores reward level completion and action efficiency relative to humans. [Kaggle leaderboard](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/leaderboard) · [Official results](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+
+| Team | Leaderboard result | Released notebook |
+| :--- | :--- | :--- |
+| Tufa Labs | **72.56 private, 1st overall** | [Tufa Labs ARC3 final solution](https://www.kaggle.com/code/jeroencottaar/tufa-labs-arc3-final-solution) |
+| Yi-Chia Chen @ Fields Model | **75.56 public, 1st at deadline**. 71.16 private, 2nd overall | [arc-code-hs110-click, version 362591255](https://www.kaggle.com/code/threerabbits/arc-code-hs110-click?scriptVersionId=362591255) |
+
+- **Tufa Labs** packages its solver and runtime in the notebook and uses a separate vLLM fork. The agent can write an emulator from observed game behavior and test a plan before spending moves in the real game. [Solution write-up](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/writeups/general-approaches-now-beat-domain-specific-tricks) · [Released source](https://github.com/Tufalabs/arc-prize-2026)
+- **Fields Model** stages a coding agent and serves Qwen3.8-Flash-Next through SGLang on a single RTX PRO 6000. Its paper distinguishes the 75.56 run from a separate configuration with a moving-camera toolkit, game cards, and a late switch to RL weights. [Technical report](https://arxiv.org/abs/2612.07885)
+
+## Project results and progress
+
+Selected runs in chronological order, verified through the Kaggle submissions API on **10 December 2026**. The private column shows individual submission scores. The team’s official placement depends on its selected entries. [Submission records](results/official-submissions.json)
 
 | Entry | Public | Private | Submission |
 | :--- | ---: | ---: | :--- |
