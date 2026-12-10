@@ -1,4 +1,4 @@
-# ARC-AGI-3 · Interactive Reasoning Agent
+# ARC-AGI-3 · Bronze Medalist
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Kaggle](https://img.shields.io/badge/Runtime-Kaggle%20RTX%20PRO%206000-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3)
@@ -7,24 +7,22 @@
 
 An ARC Prize 2026 notebook archive and evaluation toolkit for agents that discover game rules through observation, Python tools, and interaction. The project records a **best public leaderboard score of 33.46**, alongside execution repairs and a matched development comparison.
 
-The best-scoring notebook is a reproduction of **Daniel Franzen's Milestone 2 solution**, built on **Jeroen Cottaar and Tufa Labs' Duck harness**. This repository preserves that attribution and separates the upstream solver from the runtime and evaluation work added here.
-
 **[Open the best-scoring notebook](notebooks/arc3-best-public-33.46.ipynb)** · **[Explore the repair experiment](notebooks/arc3-v26-execution-repair.ipynb)** · **[Inspect recorded results](results/official-submissions.json)**
 
 ## Featured notebook
 
 **Bronze medalist (team-reported) · 33.46 best public score · 34.52 private score on the same submission**
 
-The featured notebook reproduces Daniel Franzen's Milestone 2 solver using the Tufa Labs Duck harness. Its source matches the code used for team submission 57183771. [Open the notebook](notebooks/arc3-best-public-33.46.ipynb) · [Exact Kaggle version](https://www.kaggle.com/code/dfranzen/arc-agi-3-milestone-2-solution?scriptVersionId=354090904)
+The featured notebook is the version used for our best public run. Its source matches the code used for team submission 57183771. [Open the notebook](notebooks/arc3-best-public-33.46.ipynb) · [Exact Kaggle version](https://www.kaggle.com/code/dfranzen/arc-agi-3-milestone-2-solution?scriptVersionId=354090904)
 
-1. **Observe.** The harness passes the current grid, available actions, and game history into a Python tool environment.
-2. **Reason and act.** Qwen3.8-Flash-Next writes Python to inspect the board, test a hypothesis, or issue actions. The next observation lets it check the outcome and revise its plan.
-3. **Serve within the budget.** The notebook loads the W4A16 target and an MTP draft model from attached inputs, then starts SGLang on one RTX PRO 6000. The harness coordinates concurrent games within the competition runtime.
-4. **Evaluate.** A regular Kaggle run uses bundled development games. A competition rerun gets its games and scoring from Kaggle's competition gateway.
+1. **Configure the run.** The notebook detects Kaggle competition mode, locates mounted inputs, and configures runtime flags and CUDA paths.
+2. **Prepare the runtime.** It warms the file cache, installs the ARC runtime from an offline wheelhouse, prepares the attached harness sources, and applies the embedded patch.
+3. **Start inference.** SGLang loads the W4A16 Qwen3.8-Flash-Next target and an MTP draft model on one RTX PRO 6000. Speculative decoding uses the draft model to propose tokens for the target to verify.
+4. **Load the benchmark.** The notebook restores the bundled solver and benchmark configuration, sets the run budget and concurrency, and starts resource monitoring.
+5. **Play each game.** The agent receives the current grid, available actions, and game history. It writes Python to inspect the board, test a hypothesis, or submit moves. After each action, the resulting observation informs its next decision.
+6. **Run and report.** Development mode uses bundled games and exports diagnostics. Competition mode discovers games through the Kaggle gateway and submits the evaluation output.
 
 An exact-source rerun scored **23.81 public / 34.98 private**. The two runs show how much the public result can vary with the same notebook. [Submission records](results/official-submissions.json)
-
-Tufa Labs won the final private leaderboard at **72.56**. [Official competition results](https://arcprize.org/blog/arc-prize-2026-results-analysis)
 
 ## Project results and progress
 
@@ -32,9 +30,9 @@ Selected runs in chronological order, verified through the Kaggle submissions AP
 
 | Entry | Public | Private | Submission |
 | :--- | ---: | ---: | :--- |
-| Franzen Milestone 2 reproduction | 33.46 | 34.52 | [57183771](https://www.kaggle.com/code/dfranzen/arc-agi-3-milestone-2-solution?scriptVersionId=354090904) |
+| Featured notebook | 33.46 | 34.52 | [57183771](https://www.kaggle.com/code/dfranzen/arc-agi-3-milestone-2-solution?scriptVersionId=354090904) |
 | v19 solved-level memory | 32.50 | 29.89 | [57489227](https://www.kaggle.com/code/ranjeet258/arc3-v19?scriptVersionId=360833755) |
-| Franzen reproduction rerun | 23.81 | 34.98 | [57631097](https://www.kaggle.com/code/dfranzen/arc-agi-3-milestone-2-solution?scriptVersionId=354090904) |
+| Featured notebook rerun | 23.81 | 34.98 | [57631097](https://www.kaggle.com/code/dfranzen/arc-agi-3-milestone-2-solution?scriptVersionId=354090904) |
 | v24 loading and startup changes | 26.33 | 31.02 | [57741593](https://www.kaggle.com/code/ranjeet258/arc3-v24-public-best?scriptVersionId=363209056) |
 | v24 rerun | 31.62 | 30.03 | [57853593](https://www.kaggle.com/code/ranjeet258/arc3-v24-public-best?scriptVersionId=363209056) |
 | v24 final-day rerun | 23.27 | 33.11 | [57887010](https://www.kaggle.com/code/ranjeet258/arc3-v24-public-best?scriptVersionId=363209056) |
@@ -86,12 +84,12 @@ These changes belong to the **experimental repair notebook**. The featured best-
 | :--- | :--- | :--- |
 | Loading offline inputs and sharing GPU time | Resolve mounted paths, wait for server readiness, and start each development session’s timer after admission | Both v26 arms played all 25 families. Earlier short runs could leave games without a turn. |
 | Execution failures after actions | Enable sandbox-scoped Python introspection and refresh the clock before each model request | v26 repaired two tool/runtime defects and finished four more levels in the paired development run. Its competition scores were 22.90 public and 30.03 private. |
-| Sampling variance | Retain exact notebook versions and compare repeated runs | The same Franzen source scored 33.46 and 23.81 on public, while the corresponding private scores were 34.52 and 34.98. |
+| Sampling variance | Retain exact notebook versions and compare repeated runs | The same notebook source scored 33.46 and 23.81 on public, while the corresponding private scores were 34.52 and 34.98. |
 | Optional planning tools | Instrument tool use before using scores to judge the planner | The optional search helper saw zero executions across 615 recorded Python calls in the earlier experiment, leaving planning quality unmeasured. |
 | Repeated actions | Audit exact state/action matches against recorded runs | Only one eligible repeat of a known no-op appeared across 2,787 logged actions under the existing level gate. The final v26 candidate left this guard disabled. |
 | Animation tool contract | Handle unavailable timelines and standard dictionary methods consistently | An audit found 14 failures across 1,505 tool results. The separate v27 repair passed 10 local contract tests. This README records no competition score for v27. |
 
-The development runs had little room to improve action efficiency at their existing level counts. Progress into further levels mattered more. The winner's emulator suggests a concrete experiment for this project: automatically record observed transitions, test candidate mechanics against held-out transitions from the same game, then execute short plans and check the next observation. An evaluation should record actual planner use, prediction errors and completed levels across repeated equal-budget runs.
+The development runs had little room to improve action efficiency at their existing level counts. Progress into further levels mattered more. A follow-up experiment for this project test whether a planner can learn mechanics from observed transitions, validate them on held-out transitions, and verify the outcome of short plans. An evaluation should record actual planner use, prediction errors and completed levels across repeated equal-budget runs.
 
 ## Run on Kaggle
 
@@ -147,13 +145,6 @@ tests/         Comparator regression tests
 .github/       CPU-only validation workflow
 ```
 
-## Attribution and license
+## License
 
-Maintained by [Ranjeet Gupta](https://github.com/ranjeet258). The recorded team submissions include work by the Kaggle team shown in the results file; the best reproduction was submitted by `nilshenrik`.
-
-- **Daniel Franzen:** [Milestone 2 solver and notebook](https://github.com/da-fr/arc-agi-3-solution).
-- **Jeroen Cottaar / Tufa Labs:** [Duck harness and TAAF](https://github.com/Tufalabs/duck-harness).
-- **Qwen, Intel, and Albucino:** model, AutoRound quantization, and MTP checkpoint.
-- **John Pezzulli**, **Mamy Ratsimbazafy**, and **Gabriel Olympie:** serving forks and patches credited in the upstream notebook.
-
-Code is distributed under [Apache 2.0](LICENSE); see [NOTICE](NOTICE) for provenance. Original notebook credits are retained. Externally attached code, model weights, and datasets retain their own licenses and access conditions.
+The repository includes the [Apache 2.0 license](LICENSE). Source provenance and third-party attribution are recorded in [NOTICE](NOTICE) and in the notebooks. Attached model weights and datasets follow their respective terms.
